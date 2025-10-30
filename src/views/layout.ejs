@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title><%= title || 'Marketplace' %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="/public/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="container header">
+      <a href="/" class="brand">Marketplace</a>
+      <nav>
+        <a href="/vendors">Vendors</a>
+        <a href="/cart">Cart</a>
+      </nav>
+    </header>
+    <main class="container">
+      <%- body %>
+    </main>
+    <footer class="container footer">
+      <p>Demo multivendor marketplace. For production, add authentication and payments.</p>
+    </footer>
+  </body>
+</html>

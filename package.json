@@ -1,15 +1,26 @@
 {
-  "name": "api",
+  "name": "multivendor-ecommerce",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "commonjs",
   "scripts": {
+    "start": "node index.js",
+    "dev": "NODE_ENV=development node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "express",
+    "ecommerce",
+    "multivendor",
+    "marketplace"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "A minimal multivendor e-commerce marketplace built with Express + SQLite + EJS.",
   "dependencies": {
-    "express": "^5.1.0"
+    "better-sqlite3": "^11.7.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
   }
 }

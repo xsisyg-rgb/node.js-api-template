@@ -1,0 +1,50 @@
+<%-
+  include('layout', {
+    title: 'Cart',
+    body: (function(){/*
+
+<h1>Your Cart</h1>
+
+<% if (cart.length === 0) { %>
+  <p>Your cart is empty. <a href="/">Continue shopping</a></p>
+<% } else { %>
+  <ul class="cart-list">
+    <% cart.forEach(item => { %>
+      <li>
+        <div>
+          <strong><%= item.name %></strong>
+          <div class="muted">Vendor: <%= item.vendor_name %></div>
+          <div>Qty: <%= item.qty %></div>
+        </div>
+        <div>
+          $<%= (item.price * item.qty).toFixed(2) %>
+          <form method="post" action="/cart/remove" class="inline">
+            <input type="hidden" name="product_id" value="<%= item.product_id %>" />
+            <button class="link">Remove</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+
+  <div class="checkout">
+    <div class="total">Total: <strong>$<%= totals.total.toFixed(2) %></strong></div>
+    <form method="post" action="/checkout" class="form">
+      <div class="grid-2">
+        <label>
+          Name
+          <input type="text" name="buyer_name" placeholder="Your name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="buyer_email" placeholder="you@example.com" />
+        </label>
+      </div>
+      <button>Place order</button>
+    </form>
+  </div>
+<% } %>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

@@ -1,0 +1,45 @@
+<%-
+  include('layout', {
+    title: 'Shop',
+    body: (function(){/*
+
+<h1>Shop Products</h1>
+
+<form method="get" class="filters">
+  <label>Filter by vendor:
+    <select name="vendor_id" onchange="this.form.submit()">
+      <option value="">All vendors</option>
+      <% vendors.forEach(v => { %>
+        <option value="<%= v.id %>" <%= vendorId == v.id ? 'selected' : '' %>><%= v.name %></option>
+      <% }) %>
+    </select>
+  </label>
+</form>
+
+<section class="grid">
+  <% if (products.length === 0) { %>
+    <p>No products yet.</p>
+  <% } %>
+  <% products.forEach(p => { %>
+    <article class="card">
+      <div class="thumb" style="background-image:url('<%= p.image_url || 'https://images.unsplash.com/photo-1517519014922-8fc06f3cbf2d?q=80&w=1200&auto=format&fit=crop' %>')"></div>
+      <div class="card-body">
+        <h3><%= p.name %></h3>
+        <p class="muted">by <strong><%= p.vendor_name %></strong></p>
+        <% if (p.description) { %><p><%= p.description %></p><% } %>
+        <div class="price-row">
+          <strong>$<%= p.price.toFixed(2) %></strong>
+          <form method="post" action="/cart/add" class="inline">
+            <input type="hidden" name="product_id" value="<%= p.id %>" />
+            <input type="number" name="qty" value="1" min="1" />
+            <button>Add to cart</button>
+          </form>
+        </div>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>
