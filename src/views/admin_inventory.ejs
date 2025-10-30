@@ -1,0 +1,24 @@
+<%-
+  include('layout', {
+    title: 'Admin — Inventory',
+    body: (function(){/*
+
+<h1>Inventory</h1>
+<table class="table">
+  <tr><th>ID</th><th>Name</th><th>Vendor</th><th>Price</th><th>Stock</th><th>Category</th><th>Tags</th></tr>
+  <% products.forEach(p => { %>
+    <tr>
+      <td>#<%= p.id %></td>
+      <td><%= p.name %></td>
+      <td><%= p.vendor_name %></td>
+      <td>$<%= p.price.toFixed(2) %></td>
+      <td><%= p.stock ?? '∞' %></td>
+      <td><%= p.category || '—' %></td>
+      <td><%= p.tags || '—' %></td>
+    </tr>
+  <% }) %>
+</table>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

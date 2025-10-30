@@ -10,6 +10,7 @@
 <% } %>
 
 <form method="post" action="/login" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
   <label>Email
     <input type="email" name="email" required />
   </label>
@@ -19,6 +20,7 @@
   <button>Login</button>
 </form>
 
+<p class="muted">Forgot your password? <a href="/forgot">Reset</a></p>
 <p class="muted">No account? <a href="/register">Register</a></p>
 
 */}).toString().split('\n').slice(2,-2).join('\n')

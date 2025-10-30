@@ -1,0 +1,25 @@
+<%-
+  include('layout', {
+    title: 'Admin',
+    body: (function(){/*
+
+<h1>Admin — Users</h1>
+<table class="table">
+  <tr><th>ID</th><th>Email</th><th>Role</th><th>Created</th></tr>
+  <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><%= u.email %></td>
+      <td><%= u.role %></td>
+      <td><%= u.created_at %></td>
+    </tr>
+  <% }) %>
+</table>
+<p>
+  <a class="button ghost" href="/admin/payouts">Payouts</a>
+  <a class="button ghost" href="/admin/inventory">Inventory</a>
+</p>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

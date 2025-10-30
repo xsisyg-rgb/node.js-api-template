@@ -9,7 +9,8 @@
 <% } %>
 
 <h2>Create Product</h2>
-<form method="post" action="/products" class="form">
+<form method="post" action="/products" enctype="multipart/form-data" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
   <input type="hidden" name="vendor_id" value="<%= vendor.id %>" />
   <div class="grid-2">
     <label>
@@ -27,8 +28,22 @@
       <input type="number" min="0" name="stock" />
     </label>
     <label>
+      Category
+      <input type="text" name="category" placeholder="Category" />
+    </label>
+  </div>
+  <label>
+    Tags (comma-separated)
+    <input type="text" name="tags" placeholder="tag1,tag2" />
+  </label>
+  <div class="grid-2">
+    <label>
       Image URL
       <input type="url" name="image_url" placeholder="https://..." />
+    </label>
+    <label>
+      Or Upload Image
+      <input type="file" name="image" accept="image/*" />
     </label>
   </div>
   <label>
@@ -52,6 +67,13 @@
         <div class="price-row">
           <strong>$<%= p.price.toFixed(2) %></strong>
           <span class="muted">Stock: <%= p.stock ?? '∞' %></span>
+        </div>
+        <div>
+          <a class="button ghost" href="/products/<%= p.id %>/edit">Edit</a>
+          <form method="post" action="/products/<%= p.id %>/delete" class="inline" style="margin-left:8px">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="button ghost">Delete</button>
+          </form>
         </div>
       </div>
     </article>

@@ -6,6 +6,7 @@
 <h1>Create Vendor</h1>
 
 <form method="post" action="/vendors" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
   <label>
     Name
     <input type="text" name="name" required />

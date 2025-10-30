@@ -1,0 +1,33 @@
+<%-
+  include('layout', {
+    title: 'Admin — Payouts',
+    body: (function(){/*
+
+<h1>Payouts</h1>
+<table class="table">
+  <tr><th>ID</th><th>Vendor</th><th>Amount</th><th>Fee</th><th>Net</th><th>Status</th><th>Scheduled</th><th>Paid</th><th>Action</th></tr>
+  <% payouts.forEach(p => { %>
+    <tr>
+      <td>#<%= p.id %></td>
+      <td><%= p.vendor_name %></td>
+      <td>$<%= p.amount.toFixed(2) %></td>
+      <td><%= ((p.fee_rate || 0) * 100).toFixed(0) %>%</td>
+      <td>$<%= (p.net_amount || (p.amount * (1 - (p.fee_rate || 0)))).toFixed(2) %></td>
+      <td><%= p.status %></td>
+      <td><%= p.scheduled_for || '—' %></td>
+      <td><%= p.paid_at || '—' %></td>
+      <td>
+        <% if (p.status !== 'paid') { %>
+          <form method="post" action="/admin/payouts/<%= p.id %>/mark-paid" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="button">Mark paid</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

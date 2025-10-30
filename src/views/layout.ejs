@@ -15,8 +15,12 @@
         <% if (currentUser) { %>
           <span class="muted">Hi, <%= currentUser.name || currentUser.email %></span>
           <form method="post" action="/logout" class="inline" style="margin-left:8px">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
             <button class="button ghost">Logout</button>
           </form>
+          <% if (currentUser.role === 'admin') { %>
+            <a href="/admin" style="margin-left:8px">Admin</a>
+          <% } %>
         <% } else { %>
           <a href="/login">Login</a>
           <a href="/register">Register</a>

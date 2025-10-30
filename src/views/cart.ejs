@@ -19,6 +19,7 @@
         <div>
           $<%= (item.price * item.qty).toFixed(2) %>
           <form method="post" action="/cart/remove" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
             <input type="hidden" name="product_id" value="<%= item.product_id %>" />
             <button class="link">Remove</button>
           </form>
@@ -30,6 +31,7 @@
   <div class="checkout">
     <div class="total">Total: <strong>$<%= totals.total.toFixed(2) %></strong></div>
     <form method="post" action="/checkout/start" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
       <div class="grid-2">
         <label>
           Name

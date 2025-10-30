@@ -1,0 +1,17 @@
+<%-
+  include('layout', {
+    title: 'Vendor Onboarding',
+    body: (function(){/*
+
+<h1>Vendor Onboarding</h1>
+
+<% if (hasVendor) { %>
+  <p>You already have a vendor profile. Go to <a href="/vendors">Vendors</a> to manage it.</p>
+<% } else { %>
+  <p>Welcome! Create your vendor profile to start listing products.</p>
+  <a class="button" href="/vendors/new">Create vendor profile</a>
+<% } %>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>
