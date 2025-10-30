@@ -1,0 +1,13 @@
+<%-
+  include('layout', {
+    title: 'Order placed',
+    body: (function(){/*
+
+<h1>Thanks for your order!</h1>
+<p>Your order ID is <strong>#<%= orderId %></strong>.</p>
+<p>Total charged (simulated): <strong>$<%= total.toFixed(2) %></strong></p>
+<p><a href="/">Back to store</a></p>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

@@ -1,0 +1,25 @@
+<%-
+  include('layout', {
+    title: 'Vendors',
+    body: (function(){/*
+
+<div class="header-row">
+  <h1>Vendors</h1>
+  <a class="button" href="/vendors/new">Create vendor</a>
+</div>
+
+<ul class="list">
+  <% vendors.forEach(v => { %>
+    <li>
+      <div>
+        <strong><%= v.name %></strong>
+        <% if (v.description) { %><div class="muted"><%= v.description %></div><% } %>
+      </div>
+      <a class="button ghost" href="/dashboard/vendor/<%= v.id %>">Dashboard</a>
+    </li>
+  <% }) %>
+</ul>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

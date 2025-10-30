@@ -1,0 +1,27 @@
+<%-
+  include('layout', {
+    title: 'Forgot password',
+    body: (function(){/*
+
+<h1>Reset password</h1>
+
+<% if (sent) { %>
+  <% if (typeof sent === 'string') { %>
+    <p class="muted">Demo reset link: <a href="<%= sent %>"><%= sent %></a></p>
+  <% } else { %>
+    <p class="muted">If that email exists, a reset link has been sent.</p>
+  <% } %>
+<% } %>
+
+<form method="post" action="/forgot" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <label>
+    Email
+    <input type="email" name="email" required />
+  </label>
+  <button>Send reset link</button>
+</form>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

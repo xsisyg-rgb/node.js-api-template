@@ -1,0 +1,27 @@
+<%-
+  include('layout', {
+    title: 'Set new password',
+    body: (function(){/*
+
+<h1>Set a new password</h1>
+
+<% if (error) { %>
+  <p style="color:#b00"><%= error %></p>
+<% } %>
+<% if (done) { %>
+  <p>Password updated. <a href="/login">Login</a></p>
+<% } else { %>
+  <form method="post" action="/reset" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" name="token" value="<%= token %>" />
+    <label>
+      New password
+      <input type="password" name="password" required />
+    </label>
+    <button>Update</button>
+  </form>
+<% } %>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

@@ -1,0 +1,36 @@
+<%-
+  include('layout', {
+    title: 'Register',
+    body: (function(){/*
+
+<h1>Create account</h1>
+
+<% if (error) { %>
+  <p style="color:#b00"><%= error %></p>
+<% } %>
+
+<form method="post" action="/register" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div class="grid-2">
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+    <label>Name
+      <input type="text" name="name" />
+    </label>
+  </div>
+  <label>Password
+    <input type="password" name="password" required />
+  </label>
+  <label>Role
+    <select name="role" required>
+      <option value="buyer">Buyer</option>
+      <option value="vendor">Vendor</option>
+    </select>
+  </label>
+  <button>Create account</button>
+</form>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

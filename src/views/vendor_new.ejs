@@ -1,0 +1,23 @@
+<%-
+  include('layout', {
+    title: 'New Vendor',
+    body: (function(){/*
+
+<h1>Create Vendor</h1>
+
+<form method="post" action="/vendors" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <label>
+    Name
+    <input type="text" name="name" required />
+  </label>
+  <label>
+    Description
+    <textarea name="description" rows="3"></textarea>
+  </label>
+  <button type="submit">Create</button>
+</form>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>
