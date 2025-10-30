@@ -1,13 +1,16 @@
 # Multivendor E-commerce (Express + SQLite + EJS)
 
-A minimal multivendor marketplace demonstrating vendors, products, cart, and checkout — all server-rendered with EJS and persisted in SQLite.
+A minimal multivendor marketplace demonstrating vendors, products, cart, authentication, and checkout — all server-rendered with EJS and persisted in SQLite.
 
 ## Features
 
-- Vendors can be created (demo, no auth)
-- Vendors manage products from a basic dashboard
+- Authentication and roles: buyer, vendor, admin
+- Secure vendor dashboards (owner or admin)
+- Vendors manage products from a dashboard
 - Shoppers browse, filter by vendor, add to cart, and checkout
-- Orders and order items are stored in SQLite
+- Stripe Checkout integration (optional; simulated if no key)
+- Validations and inventory adjustments on checkout
+- Orders are split per vendor; creates vendor_orders and payout records
 - Simple styling and server-rendered pages
 
 ## Getting started
@@ -16,31 +19,43 @@ A minimal multivendor marketplace demonstrating vendors, products, cart, and che
 
 npm install
 
-2) Run the server
+2) (Optional) Configure environment
+
+- SESSION_SECRET=<your-secret>
+- STRIPE_SECRET_KEY=sk_test_xxx  # Optional. If omitted, checkout is simulated
+
+3) Run the server
 
 npm start
 
-3) Visit the app
+4) Visit the app
 
 - Home/products: http://localhost:3000/
 - Vendors: http://localhost:3000/vendors
-- Create vendor: http://localhost:3000/vendors/new
+- Create vendor: http://localhost:3000/vendors/new (requires vendor account)
 - Cart: http://localhost:3000/cart
+- Login: http://localhost:3000/login
+- Register: http://localhost:3000/register
 
-On first run the database is auto-seeded with a couple vendors and products. The SQLite database file is stored at data.db in the project root.
+On first run the database is auto-seeded with:
+- Admin: admin@example.com / admin
+- A couple vendors and products
+
+The SQLite database file is stored at data.db in the project root.
 
 ## Project structure
 
 - index.js — Express app and routes
-- src/db.js — SQLite setup, schema, and seed
+- src/db.js — SQLite setup, schema, seed, and basic migrations
+- src/middleware/auth.js — Role-based guards and user injection
 - src/views — EJS templates
 - src/public — CSS and static assets
 
 ## Notes
 
-- This is a demo (no authentication, no real payments). For production:
-  - Add proper authentication/authorization (buyers, vendors, admins)
-  - Integrate a payment processor (e.g., Stripe)
-  - Add validations, inventory adjustments, and vendor payout logic
-  - Split orders by vendor for multi-fulfillment
-  - Implement secure vendor dashboards
+This is still a demo. For production:
+- Use a persistent session store and CSRF protection
+- Add email verification, password reset, and full vendor onboarding
+- Implement Stripe webhooks and vendor payout calculations (fees, schedules)
+- Build admin dashboards for moderation, payouts, and inventory audits
+- Add product editing, images upload, and richer catalog

@@ -1,0 +1,26 @@
+<%-
+  include('layout', {
+    title: 'Login',
+    body: (function(){/*
+
+<h1>Login</h1>
+
+<% if (error) { %>
+  <p style="color:#b00"><%= error %></p>
+<% } %>
+
+<form method="post" action="/login" class="form">
+  <label>Email
+    <input type="email" name="email" required />
+  </label>
+  <label>Password
+    <input type="password" name="password" required />
+  </label>
+  <button>Login</button>
+</form>
+
+<p class="muted">No account? <a href="/register">Register</a></p>
+
+*/}).toString().split('\n').slice(2,-2).join('\n')
+  })
+%>

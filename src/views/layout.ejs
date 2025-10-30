@@ -12,13 +12,22 @@
       <nav>
         <a href="/vendors">Vendors</a>
         <a href="/cart">Cart</a>
+        <% if (currentUser) { %>
+          <span class="muted">Hi, <%= currentUser.name || currentUser.email %></span>
+          <form method="post" action="/logout" class="inline" style="margin-left:8px">
+            <button class="button ghost">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% } %>
       </nav>
     </header>
     <main class="container">
       <%- body %>
     </main>
     <footer class="container footer">
-      <p>Demo multivendor marketplace. For production, add authentication and payments.</p>
+      <p>Demo multivendor marketplace. Auth, payments, inventory, vendor payouts included in basic form.</p>
     </footer>
   </body>
 </html>

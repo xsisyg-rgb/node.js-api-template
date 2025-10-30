@@ -29,7 +29,7 @@
 
   <div class="checkout">
     <div class="total">Total: <strong>$<%= totals.total.toFixed(2) %></strong></div>
-    <form method="post" action="/checkout" class="form">
+    <form method="post" action="/checkout/start" class="form">
       <div class="grid-2">
         <label>
           Name
@@ -40,7 +40,7 @@
           <input type="email" name="buyer_email" placeholder="you@example.com" />
         </label>
       </div>
-      <button>Place order</button>
+      <button>Pay and place order</button>
     </form>
   </div>
 <% } %>
